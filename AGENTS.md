@@ -142,9 +142,12 @@ that page differ, the page wins.
 - The project moves through the stages Intake, Runtime access, Survey, Lift,
   Slices and Audit, and `docs/IMPLEMENTATION-PLAN.md` records which one it is in.
   `docs/RUNTIME.md` records what can be done with the original running, and
-  whether an agent, only a person, or nobody can do it. Slices do not wait
-  for the Lift stage, and Audit does; the plan orders the lift by the slices
-  and records why a project skips it.
+  whether an agent, only a person, or nobody can do it. The whole program is
+  lifted before the first slice starts: the plan orders the lift by what the
+  rest depends on (the random number generator, the main loop, the file
+  routines, then the first slice's functions) and records why a project
+  skips it. A project converted from version 2 keeps the slices that have
+  ended and finishes the Lift stage before it starts the next one.
 - Survey lists the installation and the media the game reads in full, and
   records how the listing was made, in a listing record
   (`BLD-<alias>.listing.yaml`, named by the build's `listing` field) where the
@@ -273,8 +276,8 @@ that page differ, the page wins.
   stricter repository requirements until the owner adopts a change.
 - A batch is one commit, and is research, lift, implementation or tooling,
   never more than one. A lift batch lifts or checks functions and changes only
-  the lift states and reasons in the inventories and their provenance files
-  (see "The lift" below). A session keeps to one side of the clean room. An
+  the lift states and reasons in the inventories, their provenance files and
+  the files under `lift/` (see "The lift" below). A session keeps to one side of the clean room. An
   implementation batch works from the spec alone, never opens analysis output
   or `queue/`, and under `spec/` only adds open questions and `unknown`
   entries; a gap becomes a `Spec gap:` note on the parity row, which the next
@@ -470,6 +473,20 @@ lift"). It is the game's code in another language: it lives in
 `GAME_DIR/lift/`, is never pushed anywhere others can read, and nothing in it
 is committed. Its generator, checker and their configuration go in
 `tools/lift/`, with no bytes, disassembly, strings or names from the original.
+What the lift is built from is committed in `lift/`, so that someone with the
+same copy of the game can build it again: the manifest (file hashes and tool
+revisions), the scenarios of the recording runs, the chosen cases as lists of
+changes, the overlay (function boundaries, the researcher's names and types,
+targets found for computed jumps and calls), the branches each scenario and
+case reached, and the lock file with the hash of each lifted function, case
+set and checker report. Those files hold addresses and values the researcher
+chose, and no bytes, disassembly, strings or names the original's files
+carry. A scenario step waits on what the guest does (an address reached with
+its bytes checked, screen text, a frame hash, a video mode change), with a
+limit in emulated time, and never on elapsed time, an instruction count or
+the host. A lift batch that changes these inputs updates the lock file in the
+same commit, and no finding is read from a function whose rebuilt hash
+differs from the lock file until a tooling batch has found why.
 Reading a `verified` function counts as reading its instructions
 ([STATUS-45](docs/upstream/documentation-standard.md#status-45) (lines 395-397)); a function
 that is only `lifted` is a lead, like a decompiler's listing. A finding read in
@@ -479,6 +496,17 @@ function it read. Research reads the lift only after its checks have run, and
 after a change to the generator, checker or harness only once every verified
 function has been checked again. Implementation batches never open
 `GAME_DIR/lift/`, and no spec procedure follows a lifted function's structure.
+
+Most rule fixtures come from seam recordings: what the original's code was
+given and what it left at the functions a rule entry cites, recorded while a
+scenario runs and written through format entries, with only `supported` or
+`established` fields. A case in which the original read a field no entry
+describes is left out, and the address gets a queue item. A side-by-side run
+plays one scenario in the original and in the rebuild and names the first
+comparison point where a compared field differs, by format field path and
+entry ID. It validates no parity row on its own, and the rebuild is never
+fitted to a recording (work protocol, "Seam recordings" and "Side-by-side
+runs").
 
 Unidentified functions, globals, fields, and scripts keep neutral names
 (`fn_00478CD0`, `g_004C1F20`, `unk_2A`) until a finding or experiment shows what
@@ -718,9 +746,9 @@ it, and each read of a value the entry reads more than once changed between
 reads; a failure whose leftover state changes the next call; and the source a
 request reads kept apart from the request and its destination. These tests compare the rebuild with the spec or with itself, so none
 of them validates a parity row or is listed in its Tests column; see the protocol's
-[Implementation batches](docs/upstream/work-protocol.md#implementation-batches) (lines 279-297)
-[Checkpoints and replay](docs/upstream/work-protocol.md#checkpoints-and-replay) (lines 391-399)
-and [Continuation cases](docs/upstream/work-protocol.md#continuation-cases) (lines 401-433).
+[Implementation batches](docs/upstream/work-protocol.md#implementation-batches) (lines 283-301)
+[Checkpoints and replay](docs/upstream/work-protocol.md#checkpoints-and-replay) (lines 395-403)
+and [Continuation cases](docs/upstream/work-protocol.md#continuation-cases) (lines 405-437).
 
 The protocol adds test cases for four more shapes of rule, which also
 compare the rebuild with the spec and validate no row. A caller that combines
@@ -742,10 +770,10 @@ tested with a test-supplied allocator and release routine that record calls,
 return null, fill blocks with a pattern, read or change the container when
 called, and change a count the copy loads again after the check. Each caller
 of one target is tested with the statuses its own comparison tells apart. See the protocol's
-[Calls that combine results](docs/upstream/work-protocol.md#calls-that-combine-results) (lines 299-315),
-[Rules behind an adapter](docs/upstream/work-protocol.md#rules-behind-an-adapter) (lines 317-333),
-[Arithmetic at the original's widths](docs/upstream/work-protocol.md#arithmetic-at-the-originals-widths) (lines 335-355)
-and [Allocation, containers and cleanup](docs/upstream/work-protocol.md#allocation-containers-and-cleanup) (lines 373-389).
+[Calls that combine results](docs/upstream/work-protocol.md#calls-that-combine-results) (lines 303-319),
+[Rules behind an adapter](docs/upstream/work-protocol.md#rules-behind-an-adapter) (lines 321-337),
+[Arithmetic at the original's widths](docs/upstream/work-protocol.md#arithmetic-at-the-originals-widths) (lines 339-359)
+and [Allocation, containers and cleanup](docs/upstream/work-protocol.md#allocation-containers-and-cleanup) (lines 377-393).
 
 Each rule ships with fast-gate tests over synthetic state. The rule itself is
 usually a static class over the serializable state type, called by `Game`.

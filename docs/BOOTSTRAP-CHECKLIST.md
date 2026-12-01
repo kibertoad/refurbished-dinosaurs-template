@@ -43,7 +43,10 @@ and `docs/CUSTOMIZATION.md` documents every configuration knob.
       area.
 - [ ] Lift: record the lift harness and generator in `docs/RUNTIME.md` and
       the Lift stage in `docs/IMPLEMENTATION-PLAN.md`, or record there why
-      the project skips it. Lifted code stays in `GAME_DIR/lift/`.
+      the project skips it. Lifted code stays in `GAME_DIR/lift/`; what it
+      is built from (manifest, scenarios, chosen cases, overlay, branches
+      reached, lock file) is committed in `lift/`. The stage ends before
+      the first slice starts.
 
 ## Configure
 

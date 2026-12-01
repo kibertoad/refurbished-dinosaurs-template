@@ -1347,9 +1347,9 @@ Playable means that a player can start a new game in the rebuild and reach one o
 | `early-prototype` | Work has started, and the conditions of `limited-fidelity-playable` do not hold. |
 | `limited-fidelity-playable` | The rebuild is playable, and at most 10% of rule and screen rows are `missing`. |
 | `high-fidelity-playable` | The rebuild is playable, no screen row and at most 5% of rule rows are `missing`, and at least two thirds of rule and screen rows are `complete`. |
-| `complete` | The rebuild is playable, and every row, formats included, is `complete`. |
+| `complete` | The rebuild is playable, and every row, formats included, is `complete`, except `partial` rows whose remaining difference a player cannot see or hear. |
 
-A `complete` rebuild can still differ from the original in the places its deviation log records, and in no others. A restoration has the highest status whose conditions hold. A new spec entry adds a row, which can take a condition away, and the status then drops until the rebuild catches up.
+A row that stays `partial` under `complete` says in its Notes what is left, such as a timing edge or an integration path no test has reached yet, and why a player cannot notice it. A difference that changes what is shown, heard or decided in play keeps the game below `complete`, however small. A `complete` rebuild can still differ from the original in the places its deviation log records, in those partial rows, and in no others. A restoration has the highest status whose conditions hold. A new spec entry adds a row, which can take a condition away, and the status then drops until the rebuild catches up.
 
 A status counts how much of the spec the code does and says nothing about tests. A `complete` rebuild whose rows are `implemented` and not yet `validated` has not been compared with the original, and the Status table in `PARITY.md` shows how far that comparison has got. A `deviated` row has no original behaviour left to compare with, and counts as finished without it.
 

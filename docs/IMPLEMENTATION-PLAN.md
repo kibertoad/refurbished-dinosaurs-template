@@ -23,7 +23,7 @@ Template validation tooling follows [the validation optimization plan](VALIDATIO
 | Eligibility | _released in 2004 or earlier, and no official remake or remaster on sale: the outcome, the evidence, and the date checked. Checked once; settled from then on unless the owner asks for a re-check._ |
 | Editions available for validation | _their `BLD-` IDs; `docs/SOURCE-EDITIONS.md` holds the detail_ |
 | Existing research relied on | _their `SRC-` IDs: manuals, community documentation, prior analysis_ |
-| Stage | _Intake, Runtime access, Survey, Lift, Slices or Audit, as the [work protocol](upstream/work-protocol.md#stages) (lines 36-103) defines them. Move on only when the previous stage's exit criteria hold. Slices do not wait for Lift; Audit does._ |
+| Stage | _Intake, Runtime access, Survey, Lift, Slices or Audit, as the [work protocol](upstream/work-protocol.md#stages) (lines 36-107) defines them. Move on only when the previous stage's exit criteria hold. The Lift stage ends before the first slice starts._ |
 
 ## Scope
 
@@ -37,20 +37,24 @@ non-goal is cheaper than a half-finished system._
 
 _Translate the code of each inventoried file into the lift and check each
 function against the original, as the work protocol's
-[Lift](upstream/work-protocol.md#lift) (lines 87-93) stage describes. Name the generator and
-harness `docs/RUNTIME.md` records, and the order: the functions the next
-slice's entries depend on are verified first. Name every `stuck` function under
-Risks. A project whose runtime record says no lift harness loads its build, or
+[Lift](upstream/work-protocol.md#lift) (lines 87-97) stage describes. Name the generator and
+harness `docs/RUNTIME.md` records, the scenarios that record its cases, and
+the order: the random number generator, the main loop, the routines that read
+and write the game's files, then the functions the first slice's entries need.
+Name every `stuck` function under Risks. A project converted from version 2 of
+the protocol keeps the slices that have ended and finishes this stage before
+it starts the next one. A project whose runtime record says no lift harness loads its build, or
 can be built for it, skips the stage: say so here, with what would change it._
 
 Exit: every function in the inventories is `verified`, `excluded` with its
-reason, or `stuck` with what stops it, and every `stuck` function is named in
-the risks.
+reason, or `stuck` with what stops it, every `stuck` function is named in
+the risks, and the lift has been built again from `lift/` in a clean
+`GAME_DIR/lift/` with every hash in `lift/lock` matching.
 
 ## Slices
 
-Slices start once the Runtime access and Survey stages have ended; they do not
-wait for the Lift stage. Organize
+Slices start once the Runtime access, Survey and Lift stages have ended.
+Organize
 the work as playable vertical slices, ordered so that each one leaves the game
 runnable. Set each slice's targets to what `docs/RUNTIME.md` makes reachable:
 without runs of the original, rule and screen rows, and format rows with no

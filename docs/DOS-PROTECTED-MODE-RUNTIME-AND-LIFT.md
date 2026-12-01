@@ -4,8 +4,8 @@ The guide for `platform: dos-protected-mode`: a DOS game whose code is a
 32-bit LE or LX image behind an MZ stub, started by DOS/4GW or another DPMI
 host. The rules are in the work protocol's
 [Runtime access](upstream/work-protocol.md#runtime-access) (lines 46-67),
-[The lift](upstream/work-protocol.md#the-lift) (lines 550-612) and
-[Creating and checking an inventory](upstream/work-protocol.md#creating-and-checking-an-inventory) (lines 668-678).
+[The lift](upstream/work-protocol.md#the-lift) (lines 578-661) and
+[Creating and checking an inventory](upstream/work-protocol.md#creating-and-checking-an-inventory) (lines 718-728).
 
 This page is a stub. No restoration has taken a game on this platform
 through the Runtime access or Lift stages with this template, so it records
@@ -39,13 +39,13 @@ written from the first real-mode project.
   the project's own.
 - **Lift harness.** Spice86 implements no protected mode, so it cannot be
   the harness here, and the template has none for this platform. Until a
-  tooling batch builds one, both parts of the lift capability are `none` in
+  tooling batch builds one, every part of the lift capability is `none` in
   `docs/RUNTIME.md`, and the plan's Lift stage says so.
 
 ## What a lift harness would have to provide
 
 The protocol's
-[Verifying a lifted function](upstream/work-protocol.md#verifying-a-lifted-function) (lines 580-592)
+[Verifying a lifted function](upstream/work-protocol.md#verifying-a-lifted-function) (lines 608-620)
 has the checker compare, case by case, each memory write, each read and
 write of an I/O port with its width and value, each interrupt the code
 raises, each call with its target and the state at the call, and the
