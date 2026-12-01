@@ -3,8 +3,8 @@
 The guide for `platform: win16`: a game whose executable is an NE file for
 Windows 3.x, run on Windows 3.x or 9x. The rules are in the work protocol's
 [Runtime access](upstream/work-protocol.md#runtime-access) (lines 46-67),
-[The lift](upstream/work-protocol.md#the-lift) (lines 550-612) and
-[Creating and checking an inventory](upstream/work-protocol.md#creating-and-checking-an-inventory) (lines 668-678).
+[The lift](upstream/work-protocol.md#the-lift) (lines 578-661) and
+[Creating and checking an inventory](upstream/work-protocol.md#creating-and-checking-an-inventory) (lines 718-728).
 
 This page is a stub. No restoration has taken an NE game through the Runtime
 access or Lift stages with this template, so it records what is known, what
@@ -38,7 +38,7 @@ on this platform replaces those parts with what it found.
 ## What a lift harness would have to provide
 
 The protocol's
-[Verifying a lifted function](upstream/work-protocol.md#verifying-a-lifted-function) (lines 580-592)
+[Verifying a lifted function](upstream/work-protocol.md#verifying-a-lifted-function) (lines 608-620)
 has the checker compare, case by case, each memory write, each read and
 write of an I/O port, each interrupt the code raises, each call with its
 target and the state at the call, and the registers and flags callers read

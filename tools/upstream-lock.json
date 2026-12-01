@@ -1,6 +1,6 @@
 {
   "standardVersion": 1,
-  "captured": "2026-11-22",
+  "captured": "2026-12-01",
   "checker": {
     "repository": "kibertoad/refurbished-dinosaurs-toolkit",
     "revision": "99d55ce8361c8377d0ec11a6cf5fccd173bd2356",
@@ -9,28 +9,28 @@
   "files": [
     {
       "repository": "kibertoad/refurbished-dinosaurs",
-      "revision": "3b8f833dca5613274a23784587e4e6fee9590b4b",
+      "revision": "a45d9e8ef708b48c2bd42eab492b308dec796fa9",
       "source": "website/content/english/pages/documentation-standard.md",
       "path": "docs/upstream/documentation-standard.md",
-      "sha256": "b29c3f6b7e10664b77dd135f1a9ab70e98223aa8ddce00588df3f81d4f5f2432"
+      "sha256": "32c204af483de0f91d3db210635adf79ccef15b0468214d53d1cca0aa70d07ce"
     },
     {
       "repository": "kibertoad/refurbished-dinosaurs",
-      "revision": "3b8f833dca5613274a23784587e4e6fee9590b4b",
+      "revision": "a45d9e8ef708b48c2bd42eab492b308dec796fa9",
       "source": "website/content/english/pages/methodology.md",
       "path": "docs/upstream/methodology.md",
-      "sha256": "054c9b7311c38008786563fa362f8baee9328d59c9bc4c91f9ca17d7fabec520"
+      "sha256": "58e81816f949ee16d18950503f4604539c4e4ba33a77f2a50cb24234f6c75f0d"
     },
     {
       "repository": "kibertoad/refurbished-dinosaurs",
-      "revision": "3b8f833dca5613274a23784587e4e6fee9590b4b",
+      "revision": "a45d9e8ef708b48c2bd42eab492b308dec796fa9",
       "source": "website/content/english/pages/work-protocol.md",
       "path": "docs/upstream/work-protocol.md",
-      "sha256": "dad1c7d23231d282913bbcdab7671097d6c452b4652c4c001cbd7a082e8338fe"
+      "sha256": "81ec663d8c92255f773b594c3b83c74de84197053b1fbb450e5f977c4b2caaf8"
     },
     {
       "repository": "kibertoad/refurbished-dinosaurs",
-      "revision": "3b8f833dca5613274a23784587e4e6fee9590b4b",
+      "revision": "a45d9e8ef708b48c2bd42eab492b308dec796fa9",
       "source": "LICENSE",
       "path": "docs/upstream/LICENSE",
       "sha256": "f6f1c4853c8edf16e51a574073c7ae514a715fe8c5fccea4e8e43d74f96eed65"

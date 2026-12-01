@@ -32,7 +32,7 @@ record, and give its command line in `docs/RUNTIME.md`, so the check can be
 run again when a tool changes.
 
 1. **Take the run lock** as the protocol's
-   [Running the original](../../../docs/upstream/work-protocol.md#running-the-original) (lines 474-510)
+   [Running the original](../../../docs/upstream/work-protocol.md#running-the-original) (lines 478-538)
    says: rust-dos's lock in the folder `docs/RUNTIME.md` gives. A run with
    no window takes it shared (a `dinorefurb-dosbox-session` session does so
    by default, another emulator runs under `rust-dos lock shared --wait 5`);
@@ -56,10 +56,13 @@ run again when a tool changes.
      Emulated calls are always allowed, so the answer is `agent` wherever
      the harness loads the build, even where no agent may run the game, and
      `none` only while the harness does not exist yet;
-   - in the lift harness, `record` the state at each entry to and return
-     from a chosen function during a whole-game run, and `replace` a
-     function with its lifted one. A replace run that reaches the same
-     screen as the original answers `replace` and verifies no function.
+   - in the lift harness, `repeat` a scripted run so that it executes the
+     same instructions every time, `record` the state at each entry to and
+     return from a chosen function during a whole-game run, and `replace` a
+     function with its lifted one. `repeat` is `agent` only where two runs of
+     one scenario were made and their recordings were the same byte for
+     byte. A replace run that reaches the same screen as the original
+     answers `replace` and verifies no function.
 
    Try each part of a capability that names several things. The parts are
    the ones the game has: for input, each device the game reads, and for

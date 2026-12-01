@@ -93,7 +93,7 @@ Read the import and analysis log before using a database. A warning that the
 analyzer "could not follow disassembly flow" marks a function body that is
 missing or wrong, and the database is not ready for an inventory until the
 warnings are gone (see the protocol's
-[Creating and checking an inventory](upstream/work-protocol.md#creating-and-checking-an-inventory) (lines 668-678)).
+[Creating and checking an inventory](upstream/work-protocol.md#creating-and-checking-an-inventory) (lines 718-728)).
 
 Never redirect broad output into the repository.
 
@@ -251,7 +251,7 @@ Some questions are answered faster by watching the original than by reading it:
 the value of a global after the generator runs, the order of calls during a
 load, what a seed produces. The general-purpose runtime tools are still being
 compared (see
-[Methodology](upstream/methodology.md#studying-the-original) (lines 24-32)), so
+[Methodology](upstream/methodology.md#studying-the-original) (lines 28-42)), so
 the template does not ship one.
 
 The Magic & Mayhem restoration (`kibertoad/magic-and-mayhem-again`) has a

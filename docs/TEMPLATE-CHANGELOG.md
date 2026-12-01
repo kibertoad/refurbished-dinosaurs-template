@@ -8,6 +8,23 @@ not here.
 
 A project created from this template may delete this file.
 
+## Work protocol version 3, 2026-12-01
+
+- **Rules.** `docs/upstream/` holds the rules at
+  `kibertoad/refurbished-dinosaurs` a45d9e8. The work protocol is version 3:
+  the whole program is lifted before the first slice, what the lift is built
+  from is committed in `lift/` with a lock file, the lift capability has a
+  `repeat` part, and rule fixtures come from seam recordings and side-by-side
+  runs. The methodology describes the same order. The documentation standard
+  lets a `complete` restoration keep `partial` rows whose remaining difference
+  a player cannot see or hear.
+- **Template.** `AGENTS.md`, the `plan-work` and `runtime-access` skills,
+  `docs/IMPLEMENTATION-PLAN.md`, `docs/RUNTIME.md`, the bootstrap checklist and
+  the DOS-extender guide say the same. The template ships no `lift/` files:
+  a project creates them in its first lift batch.
+- **Converting a project.** Follow the row for version 3 in the protocol's
+  [Versions](upstream/work-protocol.md#versions) (lines 848-856) table.
+
 ## Template sync, 2026-11-22
 
 - **Record.** `tools/project-config.json` has a `template` entry: the

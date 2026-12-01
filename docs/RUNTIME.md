@@ -38,7 +38,7 @@ folder and `--run-lock-wait 5`, and a run in another emulator through
 `rust-dos lock shared --wait 5 -- <probe>`. A run that uses the desktop and
 every timing measurement take it exclusive through
 `rust-dos lock exclusive --wait 5 -- <probe>`. See the protocol's
-[Running the original](upstream/work-protocol.md#running-the-original) (lines 474-510).
+[Running the original](upstream/work-protocol.md#running-the-original) (lines 478-538).
 
 ## BLD-_alias_
 
@@ -55,11 +55,13 @@ Lift harness: _the generator and harness (Spice86 for real-mode DOS programs,
 or the project's own emulator), their versions and revisions, whether they
 load this build, and what they cannot translate, such as protected mode, the
 FPU or code the program writes while it runs._ The lift capability has the
-parts `record` and `replace`. Its runs are runs of the game: one with no
+parts `repeat`, `record` and `replace`. `repeat` is `agent` only where two
+runs of one scenario gave recordings that were the same byte for byte. Its
+runs are runs of the game: one with no
 window, input only from its script and no device of the machine takes no run
 lock, and where a person has to give input, `record` is `person`. Until a
-tooling batch builds the harness both parts are `none`, and the Lift stage in
-the plan says so ([The lift](upstream/work-protocol.md#the-lift) (lines 550-612)).
+tooling batch builds the harness every part is `none`, and the Lift stage in
+the plan says so ([The lift](upstream/work-protocol.md#the-lift) (lines 578-661)).
 A replace run that reaches the same screen as the original shows the harness
 works and verifies no function; record it as that.
 
@@ -72,7 +74,7 @@ works and verifies no function; record it as that.
 | Capture frames and sound | | | |
 | Play back a recording the original made | | | |
 | Call a single function in the emulator harness (no run lock) | | | |
-| Lift harness: `record` the state at each entry to and return from a chosen function during a whole-game run, and `replace` a function with its lifted one | _record: ..., replace: ..._ | | |
+| Lift harness: `repeat` a scripted run so that it executes the same instructions every time, `record` the state at each entry to and return from a chosen function during a whole-game run, and `replace` a function with its lifted one | _repeat: ..., record: ..., replace: ..._ | | |
 
 Several capabilities name more than one thing, and the parts can get
 different answers. The parts of a capability are the ones the game has: for
@@ -110,6 +112,6 @@ Probe: _where the agent can start the build without a person, read its
 memory and set breakpoints, the probe's command line and anything the run
 sets for the child process alone, such as a copy of the executable outside
 the installation's compatibility settings. Otherwise `none`._ See the
-protocol's [Recorded runs](upstream/work-protocol.md#recorded-runs) (lines 486-498).
+protocol's [Recorded runs](upstream/work-protocol.md#recorded-runs) (lines 490-502).
 
 _Repeat the section for each build that will be run._
