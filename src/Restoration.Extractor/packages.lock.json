@@ -4,11 +4,11 @@
     "net10.0": {
       "RefurbishedDinosaurs.Core": {
         "type": "Direct",
-        "requested": "[12.0.0, 12.0.0]",
-        "resolved": "12.0.0",
-        "contentHash": "XCUGsNxjYZRRzAZ5yWPKw5iSQYpjT5u0497VOdswd9Wkj2IMDAyY7zm1fUmz1gE/n+e8iRTYf69UvdrSm2L/Ig==",
+        "requested": "[12.3.1, 12.3.1]",
+        "resolved": "12.3.1",
+        "contentHash": "eVauJmsEFvVRNBaxdnoh7ktTJAZ1Uw9n/tsSAAFV6cQ7L12b+bZusRhMC7xsQbeW3jk8bIhyBiFHa5d4p0BRxQ==",
         "dependencies": {
-          "System.IO.Hashing": "10.0.12"
+          "System.IO.Hashing": "10.0.15"
         }
       },
       "SabreTools.Serialization": {
@@ -54,10 +54,10 @@
       },
       "RefurbishedDinosaurs.LegacyFormats": {
         "type": "Transitive",
-        "resolved": "12.0.0",
-        "contentHash": "J0RMBeTHDV3DnaJuRSZYQmbXQK7uLixSBlICHLRyZZhUn+VoSVNWfWjnAQH/s2bTg/t/ExujL/qHrj1EY900/A==",
+        "resolved": "12.3.1",
+        "contentHash": "vSWb4D81wCCjlx6RrFVTsjRTixJPHdBURyF+KBeOS9UcDmvMbtiYYwNXxk+n2LPIaVB9m4OibYGpKlie97ljjg==",
         "dependencies": {
-          "RefurbishedDinosaurs.Core": "12.0.0"
+          "RefurbishedDinosaurs.Core": "12.3.1"
         }
       },
       "SabreTools.Hashing": {
@@ -81,14 +81,14 @@
       },
       "System.IO.Hashing": {
         "type": "Transitive",
-        "resolved": "10.0.12",
-        "contentHash": "jDix4bBMYnpZdSPcnY+KDV6ik3SRMzpMKby/bZl/XUwIiflwRNAFZ0oOl61R/pSaveIJ8t1gs2BUlrGsPs/bcg=="
+        "resolved": "10.0.15",
+        "contentHash": "8dyz8adVemyDILwoEFTCq2NsB6XgqOgVHbnv0XgnttQac76XUR3S5L2qcIkJJqOw97mjQttCTWccyk4DKtfm3Q=="
       },
       "restoration.resources": {
         "type": "Project",
         "dependencies": {
-          "RefurbishedDinosaurs.Core": "[12.0.0, 12.0.0]",
-          "RefurbishedDinosaurs.LegacyFormats": "[12.0.0, 12.0.0]"
+          "RefurbishedDinosaurs.Core": "[12.3.1, 12.3.1]",
+          "RefurbishedDinosaurs.LegacyFormats": "[12.3.1, 12.3.1]"
         }
       }
     }
